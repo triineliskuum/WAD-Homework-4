@@ -1,0 +1,16 @@
+### GET all posts
+GET http://localhost:3000/api/posts
+Content-Type: application/json
+
+
+### POST a new post
+POST http://localhost:3000/api/posts
+Content-Type: application/json
+
+{
+    "body": "My first post in Homework 4"
+}
+
+### DELETE all posts
+DELETE http://localhost:3000/api/posts
+Content-Type: application/json

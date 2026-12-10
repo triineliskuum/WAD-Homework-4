@@ -2,6 +2,7 @@ const express = require('express');
 const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const { initDatabase } = require('./database');
+const homeRoutes = require('./routes/home');
 require('dotenv').config();
 
 const app = express();
@@ -13,6 +14,8 @@ app.use(cors({
 
 app.use(express.json());
 app.use(cookieParser());
+
+app.use('/api/posts', homeRoutes)
 
 app.get('/', (req, res) => {
     res.json({ message: 'Backend is running!' });
