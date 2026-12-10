@@ -64,6 +64,9 @@ export default {
           }
       },
       async deleteAllPosts() {
+        if (!window.confirm('Are you sure you want to delete all posts?')) {
+          return;
+        }
         try {
           const response = await fetch(
             'http://localhost:3000/api/posts',
@@ -84,7 +87,11 @@ export default {
       },
 
       formatDate(date) {
-          return new Date(date).toLocaleDateString('en-GB');
+        return new Date(date).toLocaleDateString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric'
+        });
       }
   },
 
@@ -96,28 +103,35 @@ export default {
 
 <style scoped>
 .home {
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 20px;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 20px;
 }
 
 .post {
-  background-color: #e0e0e0;
-  border-radius: 10px;
-  padding: 20px;
-  margin-bottom: 15px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: background-color 0.2s;
+}
+
+.post:hover {
+    background-color: #d3d3d3;
 }
 
 .post-date {
-  text-align: right;
-  font-size: 14px;
-  color: #555;
+    text-align: right;
+    font-size: 13px;
+    color: #555;
+    margin: 0 0 15px;
 }
 
 .post-body {
-  text-align: left;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin: 0;
 }
 
 .buttons {
