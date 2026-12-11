@@ -3,6 +3,8 @@ const cors = require('cors');
 const cookieParser = require('cookie-parser');
 const { initDatabase } = require('./database');
 const homeRoutes = require('./routes/home');
+const authRoutes = require('./routes/auth');
+const middleware = require('./middleware/authMiddleware');
 require('dotenv').config();
 
 const app = express();
@@ -15,7 +17,8 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-app.use('/api/posts', homeRoutes)
+app.use('/api/posts', middleware, homeRoutes);
+app.use('/auth', authRoutes);
 
 app.get('/', (req, res) => {
     res.json({ message: 'Backend is running!' });

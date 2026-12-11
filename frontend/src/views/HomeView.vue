@@ -1,5 +1,8 @@
 <template>
   <div class="home">
+    <div class="logout-row">
+        <button @click="logout" class="logout-btn">Logout</button>
+    </div>
       <h1>Posts</h1>
 
       <p v-if="error">{{ error }}</p>
@@ -44,6 +47,7 @@ export default {
   },
 
   methods: {
+
       async fetchPosts() {
           try {
               const response = await fetch(
@@ -92,12 +96,28 @@ export default {
           month: 'short',
           day: 'numeric'
         });
+      },
+
+      async logout() {
+        try {
+            const response = await fetch('http://localhost:3000/auth/logout', {
+            method: 'POST',
+            credentials: 'include'
+        });
+
+        if (response.ok) {
+        this.$router.push('/login');
       }
+    } catch (error) {
+      console.error('Error during logout:', error);
+    }
+  }
   },
 
   mounted() {
       this.fetchPosts();
   }
+
 };
 </script>
 
@@ -153,5 +173,26 @@ export default {
 
 .buttons button:hover {
     background-color: #7fa6d3;
+}
+.logout-row {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.logout-btn {
+  background-color: #9dbce0;
+  color: #ffffff;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: hsl(212, 84%, 83%);
 }
 </style>
