@@ -4,6 +4,7 @@ import AddPost from '../views/AddPost.vue'
 import AboutView from '../views/AboutView.vue'
 import SignupView from '../views/SignupView.vue'
 import LoginView from '../views/LoginView.vue'
+import PostView from '../views/PostView.vue'
 
 const routes = [
   {
@@ -30,6 +31,11 @@ const routes = [
     path: '/login',
     name: 'login',
     component: LoginView
+  },
+  {
+    path: '/posts/:id',
+    name: 'post',
+    component: PostView
   }
 ]
 

@@ -14,7 +14,8 @@
       <div
           class="post"
           v-for="post in posts"
-          :key="post.id">
+          :key="post.id"
+          @click="openPost(post.id)">
           <p class="post-date">
               {{ formatDate(post.date) }}
           </p>
@@ -111,7 +112,12 @@ export default {
     } catch (error) {
       console.error('Error during logout:', error);
     }
-  }
+  },
+
+    openPost(id) {
+      this.$router.push(`/posts/${id}`);
+    }
+
   },
 
   mounted() {
@@ -133,6 +139,7 @@ export default {
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 15px;
+    cursor: pointer;
     transition: background-color 0.2s;
 }
 
@@ -182,7 +189,7 @@ export default {
 
 .logout-btn {
   background-color: #9dbce0;
-  color: #ffffff;
+  color: #2c3e50;
   border: none;
   padding: 10px 30px;
   border-radius: 18px;
@@ -193,6 +200,6 @@ export default {
 }
 
 .logout-btn:hover {
-  background-color: hsl(212, 84%, 83%);
+  background-color: #7fa6d3;
 }
 </style>

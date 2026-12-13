@@ -112,8 +112,8 @@ export default {
 }
 
 .signup-btn {
-    background-color: var(--btn-accent);
-    color: #ffffff;
+    background-color: #9dbce0;
+    color: #2c3e50;
     border: none;
     padding: 10px 35px;
     border-radius: 18px;
@@ -124,7 +124,7 @@ export default {
 }
 
 .signup-btn:hover {
-    background-color: var(--btn-accent-hover);
+    background-color: #7fa6d3;
 }
 .error-msg {
     color: #d9534f;
